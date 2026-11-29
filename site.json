@@ -2,7 +2,7 @@
   "name": "守正异闻录",
   "description": "以守正为主角的原创历史穿越小说。一个普通人，走进陌生时代，在具体的人与事中检验自己的信念。",
   "url": "https://tienan.github.io/shouzheng-stories",
-  "updated": "2026-11-28",
+  "updated": "2026-11-29",
   "book": {
     "title": "明治未明",
     "slug": "meiji",
@@ -127,6 +127,13 @@
         "title": "第十六节　一坛油",
         "file": "content/meiji/16-one-jar-of-oil.md",
         "description": "橘终于见到守正。第一次同行采买，一坛油还没出铺，账上便多出了一项。"
+      },
+      {
+        "id": "17",
+        "label": "17",
+        "title": "第十七节　回铺",
+        "file": "content/meiji/17-back-to-the-shop.md",
+        "description": "橘退回两包钱，来领原纸。守正想让他再留几日，他却已经应了午后的事。"
       }
     ]
   }
