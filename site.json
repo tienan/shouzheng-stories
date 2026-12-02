@@ -2,7 +2,7 @@
   "name": "守正异闻录",
   "description": "以守正为主角的原创历史穿越小说。一个普通人，走进陌生时代，在具体的人与事中检验自己的信念。",
   "url": "https://tienan.github.io/shouzheng-stories",
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "book": {
     "title": "明治未明",
     "slug": "meiji",
@@ -148,6 +148,13 @@
         "title": "第十九节　有了着落",
         "file": "content/meiji/19-settled.md",
         "description": "“有了着落”到了门上，变成了“已蒙收纳”。两个人来到中山宅，当面说明原话。"
+      },
+      {
+        "id": "20",
+        "label": "20",
+        "title": "第二十节　先还这一笔",
+        "file": "content/meiji/20-first-repayment.md",
+        "description": "一笔米款终于到手，只够先还一项。阿槙收齐工钱，守正想请的帮手却仍有一笔报酬未付。"
       }
     ]
   }
