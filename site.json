@@ -2,7 +2,7 @@
   "name": "守正异闻录",
   "description": "以守正为主角的原创历史穿越小说。一个普通人，走进陌生时代，在具体的人与事中检验自己的信念。",
   "url": "https://tienan.github.io/shouzheng-stories",
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "book": {
     "title": "明治未明",
     "slug": "meiji",
@@ -155,6 +155,27 @@
         "title": "第二十节　先还这一笔",
         "file": "content/meiji/20-first-repayment.md",
         "description": "一笔米款终于到手，只够先还一项。阿槙收齐工钱，守正想请的帮手却仍有一笔报酬未付。"
+      },
+      {
+        "id": "21",
+        "label": "21",
+        "title": "第二十一节　米从哪里来",
+        "file": "content/meiji/21-where-rice-comes-from.md",
+        "description": "守正追问一项御料的来处。代官所门外，一张催米纸却把青木引向洛北。"
+      },
+      {
+        "id": "22",
+        "label": "22",
+        "title": "第二十二节　牵牛的人",
+        "file": "content/meiji/22-leading-the-ox.md",
+        "description": "牛还在棚下，取牛的人已经到了。原借纸里，却没有写过这头牛。"
+      },
+      {
+        "id": "23",
+        "label": "23",
+        "title": "第二十三节　纸上的名义",
+        "file": "content/meiji/23-the-name-on-paper.md",
+        "description": "借出的米仍要还，催米纸上的名义却须说清。守正的查问，也开始越过眼前几笔旧欠。"
       }
     ]
   }
