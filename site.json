@@ -2,7 +2,7 @@
   "name": "守正异闻录",
   "description": "以守正为主角的原创历史穿越小说。一个普通人，走进陌生时代，在具体的人与事中检验自己的信念。",
   "url": "https://tienan.github.io/shouzheng-stories",
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "book": {
     "title": "明治未明",
     "slug": "meiji",
@@ -176,6 +176,27 @@
         "title": "第二十三节　纸上的名义",
         "file": "content/meiji/23-the-name-on-paper.md",
         "description": "借出的米仍要还，催米纸上的名义却须说清。守正的查问，也开始越过眼前几笔旧欠。"
+      },
+      {
+        "id": "24",
+        "label": "24",
+        "title": "第二十四节　三日之后",
+        "file": "content/meiji/24-three-days-later.md",
+        "description": "改纸读过，约好的三日到了。佐平背来一斗米，千代也要亲耳听新的还法。"
+      },
+      {
+        "id": "25",
+        "label": "25",
+        "title": "第二十五节　问账的人",
+        "file": "content/meiji/25-the-one-who-asks.md",
+        "description": "一份想问得更全的清单出了御前。来说明的人，却先问这句话究竟带多远。"
+      },
+      {
+        "id": "26",
+        "label": "26",
+        "title": "第二十六节　御前的事",
+        "file": "content/meiji/26-matters-before-the-emperor.md",
+        "description": "摄政要他讲清想问到哪里。守正想起另一份改了又改的说明，决定先从自己说过的话讲起。"
       }
     ]
   }
