@@ -2,7 +2,7 @@
   "name": "守正异闻录",
   "description": "以守正为主角的原创历史穿越小说。一个普通人，走进陌生时代，在具体的人与事中检验自己的信念。",
   "url": "https://tienan.github.io/shouzheng-stories",
-  "updated": "2026-12-04",
+  "updated": "2026-12-05",
   "book": {
     "title": "明治未明",
     "slug": "meiji",
@@ -197,6 +197,27 @@
         "title": "第二十六节　御前的事",
         "file": "content/meiji/26-matters-before-the-emperor.md",
         "description": "摄政要他讲清想问到哪里。守正想起另一份改了又改的说明，决定先从自己说过的话讲起。"
+      },
+      {
+        "id": "27",
+        "label": "27",
+        "title": "第二十七节　另一边的门",
+        "file": "content/meiji/27-other-side-of-the-door.md",
+        "description": "山崎找到了纸上的人，千代也等到了草绳铺的答复。"
+      },
+      {
+        "id": "28",
+        "label": "28",
+        "title": "第二十八节　领米的人",
+        "file": "content/meiji/28-the-rice-recipient.md",
+        "description": "旧米的去处终于接通，承领的人却不愿再照原样办下一件。"
+      },
+      {
+        "id": "29",
+        "label": "29",
+        "title": "第二十九节　五日之约",
+        "file": "content/meiji/29-five-day-agreement.md",
+        "description": "橘收到了旧报酬，也定下三回半日；另一个等钱的人决定亲自来问。"
       }
     ]
   }
