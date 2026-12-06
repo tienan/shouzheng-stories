@@ -2,7 +2,7 @@
   "name": "守正异闻录",
   "description": "以守正为主角的原创历史穿越小说。一个普通人，走进陌生时代，在具体的人与事中检验自己的信念。",
   "url": "https://tienan.github.io/shouzheng-stories",
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
   "book": {
     "title": "明治未明",
     "slug": "meiji",
@@ -218,6 +218,27 @@
         "title": "第二十九节　五日之约",
         "file": "content/meiji/29-five-day-agreement.md",
         "description": "橘收到了旧报酬，也定下三回半日；另一个等钱的人决定亲自来问。"
+      },
+      {
+        "id": "30",
+        "label": "30",
+        "title": "第三十节　剩下的一半",
+        "file": "content/meiji/30-the-half-still-owed.md",
+        "description": "高井按约来问，御前实付一半旧款；另一半仍须有人接着回答。"
+      },
+      {
+        "id": "31",
+        "label": "31",
+        "title": "第三十一节　门上的纸",
+        "file": "content/meiji/31-paper-on-the-door.md",
+        "description": "草绳按实数收了，值夜门上的纸也终于等到做活的人来认款。"
+      },
+      {
+        "id": "32",
+        "label": "32",
+        "title": "第三十二节　萨摩来客",
+        "file": "content/meiji/32-a-visitor-from-satsuma.md",
+        "description": "中山宅里来了一位萨摩人，问的已不只是钱粮的来路。"
       }
     ]
   }
