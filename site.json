@@ -2,7 +2,7 @@
   "name": "守正异闻录",
   "description": "以守正为主角的原创历史穿越小说。一个普通人，走进陌生时代，在具体的人与事中检验自己的信念。",
   "url": "https://tienan.github.io/shouzheng-stories",
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "book": {
     "title": "明治未明",
     "slug": "meiji",
@@ -239,6 +239,27 @@
         "title": "第三十二节　萨摩来客",
         "file": "content/meiji/32-a-visitor-from-satsuma.md",
         "description": "中山宅里来了一位萨摩人，问的已不只是钱粮的来路。"
+      },
+      {
+        "id": "33",
+        "label": "33",
+        "title": "第三十三节　最后半日",
+        "file": "content/meiji/33-the-last-half-day.md",
+        "description": "橘的第三回半日到了，守正拿出一卷尚未裁用的衣料，炭钱却还没有到手。"
+      },
+      {
+        "id": "34",
+        "label": "34",
+        "title": "第三十四节　一担新炭",
+        "file": "content/meiji/34-a-load-of-new-charcoal.md",
+        "description": "衣料在铺里议了价，一担新炭另付现钱，旧欠也须另留一行。"
+      },
+      {
+        "id": "35",
+        "label": "35",
+        "title": "第三十五节　第一件国事",
+        "file": "content/meiji/35-the-first-affair-of-state.md",
+        "description": "泽村重新带来的，成了兵库开港的一道问话；对外的约与朝廷的答，尚未在同一处合上。"
       }
     ]
   }
