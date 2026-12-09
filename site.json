@@ -2,7 +2,7 @@
   "name": "守正异闻录",
   "description": "以守正为主角的原创历史穿越小说。一个普通人，走进陌生时代，在具体的人与事中检验自己的信念。",
   "url": "https://tienan.github.io/shouzheng-stories",
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "book": {
     "title": "明治未明",
     "slug": "meiji",
@@ -281,6 +281,27 @@
         "title": "第三十八节　图上的屋子",
         "file": "content/meiji/38-houses-on-the-map.md",
         "description": "商人带来的图上有三间屋。有人看见货路，有人看见尚未答应搬走的母亲。"
+      },
+      {
+        "id": "39",
+        "label": "39",
+        "title": "第三十九节　把话带回去",
+        "file": "content/meiji/39-take-the-message-home.md",
+        "description": "守正不再只等逐户回话，庄助带着一句建议踏上归路。"
+      },
+      {
+        "id": "40",
+        "label": "40",
+        "title": "第四十节　三家人的主意",
+        "file": "content/meiji/40-three-households.md",
+        "description": "三户围到一处，想搬和不想搬的人都没有先闭嘴。"
+      },
+      {
+        "id": "41",
+        "label": "41",
+        "title": "第四十一节　先走一车",
+        "file": "content/meiji/41-one-cart-first.md",
+        "description": "空车过去了，装上货却停在坎下；几家人把图外的代价摆到了现场。"
       }
     ]
   }
