@@ -2,7 +2,7 @@
   "name": "守正异闻录",
   "description": "以守正为主角的原创历史穿越小说。一个普通人，走进陌生时代，在具体的人与事中检验自己的信念。",
   "url": "https://tienan.github.io/shouzheng-stories",
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "book": {
     "title": "明治未明",
     "slug": "meiji",
@@ -302,6 +302,27 @@
         "title": "第四十一节　先走一车",
         "file": "content/meiji/41-one-cart-first.md",
         "description": "空车过去了，装上货却停在坎下；几家人把图外的代价摆到了现场。"
+      },
+      {
+        "id": "42",
+        "label": "42",
+        "title": "第四十二节　各有一个时辰",
+        "file": "content/meiji/42-each-has-a-time.md",
+        "description": "日用钱接上六日，守正约下一轮开港说明；海口各家与脚夫先认时辰和价，才开三日试用。"
+      },
+      {
+        "id": "43",
+        "label": "43",
+        "title": "第四十三节　阿久的钥匙",
+        "file": "content/meiji/43-the-new-key.md",
+        "description": "阿初亲试坡路，阿久自己谈定新租并搬成一户，迁费没有替任何邻居点头。"
+      },
+      {
+        "id": "44",
+        "label": "44",
+        "title": "第四十四节　雨天不走",
+        "file": "content/meiji/44-no-cart-in-the-rain.md",
+        "description": "雨天叫停近路，商家付清半日候工；五趟晴日送货与雨日停运，一并留进待寄的信。"
       }
     ]
   }
