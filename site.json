@@ -2,7 +2,7 @@
   "name": "守正异闻录",
   "description": "以守正为主角的原创历史穿越小说。一个普通人，走进陌生时代，在具体的人与事中检验自己的信念。",
   "url": "https://tienan.github.io/shouzheng-stories",
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "book": {
     "title": "明治未明",
     "slug": "meiji",
@@ -323,6 +323,27 @@
         "title": "第四十四节　雨天不走",
         "file": "content/meiji/44-no-cart-in-the-rain.md",
         "description": "雨天叫停近路，商家付清半日候工；五趟晴日送货与雨日停运，一并留进待寄的信。"
+      },
+      {
+        "id": "45",
+        "label": "45",
+        "title": "第四十五节　信在路上",
+        "file": "content/meiji/45-letter-on-the-road.md",
+        "description": "私人信实际上路，几家人的日子继续向前，宫中也为翌日的同席说明留出位置。"
+      },
+      {
+        "id": "46",
+        "label": "46",
+        "title": "第四十六节　先议怎样办",
+        "file": "content/meiji/46-discuss-the-preparations.md",
+        "description": "守正作出愿议实际筹办的选择，也必须承担无法给所有人定心的代价。"
+      },
+      {
+        "id": "47",
+        "label": "47",
+        "title": "第四十七节　五趟货",
+        "file": "content/meiji/47-five-deliveries.md",
+        "description": "兵库回信抵京，五趟货让守正看见人们自己办事的力量，也改变了他下一次请人的问法。"
       }
     ]
   }
