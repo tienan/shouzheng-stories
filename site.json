@@ -2,7 +2,7 @@
   "name": "守正异闻录",
   "description": "以守正为主角的原创历史穿越小说。一个普通人，走进陌生时代，在具体的人与事中检验自己的信念。",
   "url": "https://tienan.github.io/shouzheng-stories",
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "book": {
     "title": "明治未明",
     "slug": "meiji",
@@ -344,6 +344,27 @@
         "title": "第四十七节　五趟货",
         "file": "content/meiji/47-five-deliveries.md",
         "description": "兵库回信抵京，五趟货让守正看见人们自己办事的力量，也改变了他下一次请人的问法。"
+      },
+      {
+        "id": "48",
+        "label": "48",
+        "title": "第四十八节　等人来之前",
+        "file": "content/meiji/48-before-they-arrive.md",
+        "description": "续炭的实物到了，守正为两种不同意见留下可以相接的时段。"
+      },
+      {
+        "id": "49",
+        "label": "49",
+        "title": "第四十九节　谁在借据上",
+        "file": "content/meiji/49-names-on-the-debt-note.md",
+        "description": "泽村讲出借款问事中少掉的几个字，也必须把自己的一笔留在经过里。"
+      },
+      {
+        "id": "50",
+        "label": "50",
+        "title": "第五十节　先出这一份",
+        "file": "content/meiji/50-put-up-this-share.md",
+        "description": "一回有限合作落到一袋现钱与二十根草绳，谁出钱、谁交货，各自认清。"
       }
     ]
   }
