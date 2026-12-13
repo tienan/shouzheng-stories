@@ -2,7 +2,7 @@
   "name": "守正异闻录",
   "description": "以守正为主角的原创历史穿越小说。一个普通人，走进陌生时代，在具体的人与事中检验自己的信念。",
   "url": "https://tienan.github.io/shouzheng-stories",
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "book": {
     "title": "明治未明",
     "slug": "meiji",
@@ -365,6 +365,27 @@
         "title": "第五十节　先出这一份",
         "file": "content/meiji/50-put-up-this-share.md",
         "description": "一回有限合作落到一袋现钱与二十根草绳，谁出钱、谁交货，各自认清。"
+      },
+      {
+        "id": "51",
+        "label": "51",
+        "title": "第五十一节　这句话由谁担",
+        "file": "content/meiji/51-who-stands-by-these-words.md",
+        "description": "守正认下议开港的主张，二条指出这句话必须由谁承担。"
+      },
+      {
+        "id": "52",
+        "label": "52",
+        "title": "第五十二节　绕远的路",
+        "file": "content/meiji/52-the-longer-road.md",
+        "description": "京都回信未到，商人、住户与脚夫先为眼前的货找一条路。"
+      },
+      {
+        "id": "53",
+        "label": "53",
+        "title": "第五十三节　不等一纸回话",
+        "file": "content/meiji/53-before-the-reply.md",
+        "description": "长路送成一车，回信才到；地方谈成新约，朝中的异议也递到御前。"
       }
     ]
   }
