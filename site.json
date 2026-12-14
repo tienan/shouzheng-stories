@@ -2,7 +2,7 @@
   "name": "守正异闻录",
   "description": "以守正为主角的原创历史穿越小说。一个普通人，走进陌生时代，在具体的人与事中检验自己的信念。",
   "url": "https://tienan.github.io/shouzheng-stories",
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "book": {
     "title": "明治未明",
     "slug": "meiji",
@@ -386,6 +386,27 @@
         "title": "第五十三节　不等一纸回话",
         "file": "content/meiji/53-before-the-reply.md",
         "description": "长路送成一车，回信才到；地方谈成新约，朝中的异议也递到御前。"
+      },
+      {
+        "id": "54",
+        "label": "54",
+        "title": "第五十四节　先议哪一件",
+        "file": "content/meiji/54-what-to-decide-first.md",
+        "description": "守正须分清先议开港可否，还是等待所有筹办细节都由自己问明。"
+      },
+      {
+        "id": "55",
+        "label": "55",
+        "title": "第五十五节　四车以后",
+        "file": "content/meiji/55-after-four-carts.md",
+        "description": "两日四车真正送到，街坊、脚夫与商家也学着把路留给别人的日常。"
+      },
+      {
+        "id": "56",
+        "label": "56",
+        "title": "第五十六节　落在自己名下",
+        "file": "content/meiji/56-in-his-own-hand.md",
+        "description": "中山入见，追问先朝旧答；守正亲笔请议，认下自己的政治选择。"
       }
     ]
   }
