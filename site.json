@@ -2,7 +2,7 @@
   "name": "守正异闻录",
   "description": "以守正为主角的原创历史穿越小说。一个普通人，走进陌生时代，在具体的人与事中检验自己的信念。",
   "url": "https://tienan.github.io/shouzheng-stories",
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "book": {
     "title": "明治未明",
     "slug": "meiji",
@@ -407,6 +407,27 @@
         "title": "第五十六节　落在自己名下",
         "file": "content/meiji/56-in-his-own-hand.md",
         "description": "中山入见，追问先朝旧答；守正亲笔请议，认下自己的政治选择。"
+      },
+      {
+        "id": "57",
+        "label": "57",
+        "title": "第五十七节　这一包先用",
+        "file": "content/meiji/57-use-this-purse-first.md",
+        "description": "一包未动的实余先接上今日的火，守正也得让下一场相议有自己的去处。"
+      },
+      {
+        "id": "58",
+        "label": "58",
+        "title": "第五十八节　不是一家的手",
+        "file": "content/meiji/58-more-than-one-household.md",
+        "description": "千代带回一笔新绳货，才发现愿意一起做，须先听每一家能认什么。"
+      },
+      {
+        "id": "59",
+        "label": "59",
+        "title": "第五十九节　同捆不同账",
+        "file": "content/meiji/59-one-bundle-separate-payments.md",
+        "description": "三户试绳在柜前分开验付，一根退回，也让合作有了必须改进的一处。"
       }
     ]
   }
