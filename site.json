@@ -2,7 +2,7 @@
   "name": "守正异闻录",
   "description": "以守正为主角的原创历史穿越小说。一个普通人，走进陌生时代，在具体的人与事中检验自己的信念。",
   "url": "https://tienan.github.io/shouzheng-stories",
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "book": {
     "title": "明治未明",
     "slug": "meiji",
@@ -428,6 +428,27 @@
         "title": "第五十九节　同捆不同账",
         "file": "content/meiji/59-one-bundle-separate-payments.md",
         "description": "三户试绳在柜前分开验付，一根退回，也让合作有了必须改进的一处。"
+      },
+      {
+        "id": "60",
+        "label": "60",
+        "title": "第六十节　少做三根",
+        "file": "content/meiji/60-three-ropes-fewer.md",
+        "description": "少做三根，不把别人尚未认下的时辰算进一捆货里。"
+      },
+      {
+        "id": "61",
+        "label": "61",
+        "title": "第六十一节　有人不肯署名",
+        "file": "content/meiji/61-one-man-will-not-sign.md",
+        "description": "相议终于进行，摄政须担自己的主张，也须让反对原样留下。"
+      },
+      {
+        "id": "62",
+        "label": "62",
+        "title": "第六十二节　三根之外",
+        "file": "content/meiji/62-beyond-three-ropes.md",
+        "description": "三户领回各自的绳款，临时多出的一趟活，也得另由在场的人来认。"
       }
     ]
   }
