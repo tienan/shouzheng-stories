@@ -2,7 +2,7 @@
   "name": "守正异闻录",
   "description": "以守正为主角的原创历史穿越小说。一个普通人，走进陌生时代，在具体的人与事中检验自己的信念。",
   "url": "https://tienan.github.io/shouzheng-stories",
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "book": {
     "title": "明治未明",
     "slug": "meiji",
@@ -449,6 +449,27 @@
         "title": "第六十二节　三根之外",
         "file": "content/meiji/62-beyond-three-ropes.md",
         "description": "三户领回各自的绳款，临时多出的一趟活，也得另由在场的人来认。"
+      },
+      {
+        "id": "63",
+        "label": "63",
+        "title": "第六十三节　这一趟我出",
+        "file": "content/meiji/63-this-trip-is-mine.md",
+        "description": "阿久自己认屋里的工钱，庄助也为自己要寄的话付一趟脚钱。"
+      },
+      {
+        "id": "64",
+        "label": "64",
+        "title": "第六十四节　钱还在袖里",
+        "file": "content/meiji/64-the-money-is-still-in-the-sleeve.md",
+        "description": "守正刚以为筹办有了着落，出钱的人便问谁来补不足。"
+      },
+      {
+        "id": "65",
+        "label": "65",
+        "title": "第六十五节　先答这个字",
+        "file": "content/meiji/65-answer-this-first.md",
+        "description": "有人将宜准的意见送到御前，也将反对和还欠着的问题一并留下。"
       }
     ]
   }
