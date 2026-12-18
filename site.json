@@ -2,7 +2,7 @@
   "name": "守正异闻录",
   "description": "以守正为主角的原创历史穿越小说。一个普通人，走进陌生时代，在具体的人与事中检验自己的信念。",
   "url": "https://tienan.github.io/shouzheng-stories",
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "book": {
     "title": "明治未明",
     "slug": "meiji",
@@ -470,6 +470,27 @@
         "title": "第六十五节　先答这个字",
         "file": "content/meiji/65-answer-this-first.md",
         "description": "有人将宜准的意见送到御前，也将反对和还欠着的问题一并留下。"
+      },
+      {
+        "id": "66",
+        "label": "66",
+        "title": "第六十六节　半桶水",
+        "file": "content/meiji/66-half-a-bucket.md",
+        "description": "庄助的信抵京。有人照原样抄下送到的四车，也抄下那半桶水。"
+      },
+      {
+        "id": "67",
+        "label": "67",
+        "title": "第六十七节　把这页送出去",
+        "file": "content/meiji/67-send-this-page.md",
+        "description": "守正亲阅答意，二条带着读定的一页，去找那个承接的人。"
+      },
+      {
+        "id": "68",
+        "label": "68",
+        "title": "第六十八节　等夜里再烧",
+        "file": "content/meiji/68-save-it-for-the-night.md",
+        "description": "新添炭钱只够一小筐，守正和当值的人得先说定把火留给哪一处。"
       }
     ]
   }
