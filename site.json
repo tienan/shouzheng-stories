@@ -2,7 +2,7 @@
   "name": "守正异闻录",
   "description": "以守正为主角的原创历史穿越小说。一个普通人，走进陌生时代，在具体的人与事中检验自己的信念。",
   "url": "https://tienan.github.io/shouzheng-stories",
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "book": {
     "title": "明治未明",
     "slug": "meiji",
@@ -491,6 +491,27 @@
         "title": "第六十八节　等夜里再烧",
         "file": "content/meiji/68-save-it-for-the-night.md",
         "description": "新添炭钱只够一小筐，守正和当值的人得先说定把火留给哪一处。"
+      },
+      {
+        "id": "69",
+        "label": "69",
+        "title": "第六十九节　听不见的门",
+        "file": "content/meiji/69-the-door-they-could-not-hear.md",
+        "description": "森田想让人在旧屋避风。嘉七抱着一卷纸，替他们试了一回门。"
+      },
+      {
+        "id": "70",
+        "label": "70",
+        "title": "第七十节　五月二十三",
+        "file": "content/meiji/70-the-twenty-third-of-the-fifth-month.md",
+        "description": "兵库开港和长州处置一并奏到。到了深夜，答复还没有定。"
+      },
+      {
+        "id": "71",
+        "label": "71",
+        "title": "第七十一节　勅书出了门",
+        "file": "content/meiji/71-the-order-leaves-the-gate.md",
+        "description": "开港勅许正式传达。守正还得面对朝命到了沿岸以后，会被人怎样听去。"
       }
     ]
   }
