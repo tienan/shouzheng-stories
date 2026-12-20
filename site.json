@@ -2,7 +2,7 @@
   "name": "守正异闻录",
   "description": "以守正为主角的原创历史穿越小说。一个普通人，走进陌生时代，在具体的人与事中检验自己的信念。",
   "url": "https://tienan.github.io/shouzheng-stories",
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "book": {
     "title": "明治未明",
     "slug": "meiji",
@@ -512,6 +512,27 @@
         "title": "第七十一节　勅书出了门",
         "file": "content/meiji/71-the-order-leaves-the-gate.md",
         "description": "开港勅许正式传达。守正还得面对朝命到了沿岸以后，会被人怎样听去。"
+      },
+      {
+        "id": "72",
+        "label": "72",
+        "title": "第七十二节　两种来处",
+        "file": "content/meiji/72-where-the-two-papers-came-from.md",
+        "description": "中山收到私记，朝廷另收四藩呈书，各有一条来路。"
+      },
+      {
+        "id": "73",
+        "label": "73",
+        "title": "第七十三节　纸上还有半年",
+        "file": "content/meiji/73-half-a-year-on-paper.md",
+        "description": "兵库人听到开港的日子，田原只肯为明早试抬那只空箱开一次门。"
+      },
+      {
+        "id": "74",
+        "label": "74",
+        "title": "第七十四节　一只箱子的钱",
+        "file": "content/meiji/74-the-pay-for-one-box.md",
+        "description": "空箱过了门，久兵卫仍决定另腾自仓的位置。两趟工钱分开付。"
       }
     ]
   }
