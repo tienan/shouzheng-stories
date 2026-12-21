@@ -2,7 +2,7 @@
   "name": "守正异闻录",
   "description": "以守正为主角的原创历史穿越小说。一个普通人，走进陌生时代，在具体的人与事中检验自己的信念。",
   "url": "https://tienan.github.io/shouzheng-stories",
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "book": {
     "title": "明治未明",
     "slug": "meiji",
@@ -533,6 +533,27 @@
         "title": "第七十四节　一只箱子的钱",
         "file": "content/meiji/74-the-pay-for-one-box.md",
         "description": "空箱过了门，久兵卫仍决定另腾自仓的位置。两趟工钱分开付。"
+      },
+      {
+        "id": "75",
+        "label": "75",
+        "title": "第七十五节　车先让谁",
+        "file": "content/meiji/75-who-gets-the-road-first.md",
+        "description": "原封箱从大路交还，久兵卫面前有六箱的新生意，条件是让街坊先给他的车让路。"
+      },
+      {
+        "id": "76",
+        "label": "76",
+        "title": "第七十六节　两家的时辰",
+        "file": "content/meiji/76-two-shops-two-hours.md",
+        "description": "弥平借桶铺院角送走两束板，等着向西走的席子另寻去处。"
+      },
+      {
+        "id": "77",
+        "label": "77",
+        "title": "第七十七节　让他带上反话",
+        "file": "content/meiji/77-let-him-bring-back-objections.md",
+        "description": "兵库来信到了御前，守正叫回经手人，换下自己催写的问稿。"
       }
     ]
   }
