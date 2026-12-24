@@ -62,7 +62,18 @@ for name in ("sitemap.xml", "feed.xml"):
     ET.parse(DOCS / name)
 
 config = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
-assert len(pages) == len(config["book"]["chapters"]) + 3
+wan = json.loads((ROOT / "wan.json").read_text(encoding="utf-8"))
+books = [config["book"], wan]
+assert len(pages) == 2 + sum(1 + len(book["chapters"]) for book in books)
+feed_items = ET.parse(DOCS / "feed.xml").findall("channel/item")
+urls = {item.findtext("link") for item in feed_items}
+assert len(urls) == len(feed_items) == sum(len(book["chapters"]) for book in books)
+for book in books:
+    catalog = DOCS / book["slug"] / "index.html"
+    assert catalog.is_file() and book["title"] in catalog.read_text(encoding="utf-8")
+    for chapter in book["chapters"]:
+        assert f'{config["url"]}/{book["slug"]}/{chapter["id"]}/' in urls
+        assert (catalog.parent / chapter["id"] / "index.html").is_file()
 # The current publication deliberately leaves the handbook and its author unnamed.
 unnamed_book_terms = tuple("".join(chr(code) for code in codes) for codes in (
     (0x6bdb, 0x9009), (0x6bdb, 0x9078),
@@ -70,7 +81,7 @@ unnamed_book_terms = tuple("".join(chr(code) for code in codes) for codes in (
 ))
 public_text_files = list(DOCS.rglob("*.html")) + list(DOCS.glob("*.xml"))
 public_text_files += list((ROOT / "content").rglob("*.md"))
-public_text_files += [ROOT / "build.py", ROOT / "site.json", ROOT / "README.md"]
+public_text_files += [ROOT / "build.py", ROOT / "site.json", ROOT / "wan.json", ROOT / "README.md"]
 for path in public_text_files:
     text = path.read_text(encoding="utf-8")
     assert not any(term in text for term in unnamed_book_terms), f"Named handbook reference: {path}"

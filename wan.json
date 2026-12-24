@@ -1,0 +1,17 @@
+{
+  "title": "一万年零一分钟",
+  "slug": "wan",
+  "cover": "assets/wan-cover.svg",
+  "status": "连载中",
+  "description": "十七岁的陆远继承了师父一万年的记忆。替他写行记的玉简，得学着分清哪些事是他记得的，哪些事是他亲身经历的。",
+  "chapters": [
+    {
+      "id": "01",
+      "label": "01",
+      "title": "第一节　又",
+      "file": "content/wan/01-you.md",
+      "description": "九月初七，陆远御剑过了白鹤峰。替他写行记的玉简，写错了一个字。",
+      "after_meiji": "83"
+    }
+  ]
+}

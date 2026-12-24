@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parent
 CONFIG = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
 OUT = ROOT / "docs"
 BOOK = CONFIG["book"]
+WAN = json.loads((ROOT / "wan.json").read_text(encoding="utf-8"))
 SITE_URL = CONFIG["url"].rstrip("/")
 
 
@@ -87,19 +88,37 @@ def markdown(text: str) -> str:
     return "\n".join(output)
 
 
-CHAPTERS = []
-for item in BOOK["chapters"]:
-    data = dict(item)
-    data["route"] = f'{BOOK["slug"]}/{item["id"]}'
-    data["body"] = body_from_markdown(ROOT / item["file"])
-    data["count"] = len(re.findall(r"[\u4e00-\u9fff]", data["body"]))
-    data["minutes"] = max(1, math.ceil(data["count"] / 400))
-    CHAPTERS.append(data)
+def load_chapters(book: dict) -> list[dict]:
+    chapters = []
+    for item in book["chapters"]:
+        data = dict(item)
+        data["route"] = f'{book["slug"]}/{item["id"]}'
+        data["body"] = body_from_markdown(ROOT / item["file"])
+        data["count"] = len(re.findall(r"[\u4e00-\u9fff]", data["body"]))
+        data["minutes"] = max(1, math.ceil(data["count"] / 400))
+        chapters.append(data)
+    return chapters
 
 
-def chapter_rows(current: str) -> str:
+CHAPTERS = load_chapters(BOOK)
+WAN_CHAPTERS = load_chapters(WAN)
+
+
+def publication_order():
+    # New sections can be published between two existing Meiji entries.
+    # Keep the original catalog and feed stable when either series grows.
+    after = {entry["id"]: [] for entry in CHAPTERS}
+    for entry in WAN_CHAPTERS:
+        after[entry["after_meiji"]].append(entry)
+    for entry in CHAPTERS:
+        yield BOOK, entry
+        for extra in after[entry["id"]]:
+            yield WAN, extra
+
+
+def chapter_rows(current: str, chapters=CHAPTERS) -> str:
     rows = []
-    for chapter in CHAPTERS:
+    for chapter in chapters:
         rows.append(f'''<a class="chapter-row" href="{link(chapter['route'], current)}">
           <span class="chapter-number">{esc(chapter['label'])}</span>
           <div class="chapter-summary"><h3>{esc(chapter['title'])}</h3><p>{esc(chapter['description'])}</p></div>
@@ -108,11 +127,18 @@ def chapter_rows(current: str) -> str:
     return "\n".join(rows)
 
 
-def page(current: str, title: str, description: str, content: str, kind: str = "home") -> str:
+def page(current: str, title: str, description: str, content: str, kind: str = "home", book: dict = BOOK) -> str:
     route = current.removesuffix("index.html").rstrip("/")
     canonical = SITE_URL + ("/" + route if route else "/")
+    if book is WAN and route:
+        canonical += "/"
     nav = []
-    for target, label, selected in (("", "首页", kind == "home"), ("meiji", "明治未明", kind in ("book", "reader")), ("about", "关于", kind == "about")):
+    # Keep the reading view focused on the current book.
+    books = (book,) if kind == "reader" else (BOOK, WAN)
+    links = [("", "首页", kind == "home")]
+    links.extend((b["slug"], b["title"], kind in ("book", "reader") and b is book) for b in books)
+    links.append(("about", "关于", kind == "about"))
+    for target, label, selected in links:
         nav.append(f'<a href="{link(target, current)}"' + (' aria-current="page"' if selected else '') + f'>{label}</a>')
     return f'''<!doctype html>
 <html lang="zh-CN" data-theme="light">
@@ -128,7 +154,7 @@ def page(current: str, title: str, description: str, content: str, kind: str = "
   <meta property="og:title" content="{esc(title)} · {esc(CONFIG['name'])}">
   <meta property="og:description" content="{esc(description)}">
   <meta property="og:url" content="{esc(canonical)}">
-  <meta property="og:image" content="{esc(SITE_URL + '/' + BOOK['cover'])}">
+  <meta property="og:image" content="{esc(SITE_URL + '/' + book['cover'])}">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="{asset('assets/favicon.svg', current)}" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="守正异闻录 · 连载更新" href="{asset('feed.xml', current)}">
@@ -138,21 +164,21 @@ def page(current: str, title: str, description: str, content: str, kind: str = "
 </head>
 <body class="page-{kind}" data-site-root="{link('', current)}">
   <a class="skip-link" href="#main">跳至正文</a>
-  {'<div class="reading-progress" aria-hidden="true"></div>' if kind == 'reader' else ''}
+{'  <div class="reading-progress" aria-hidden="true"></div>' if kind == 'reader' else ''}
   <header class="site-header"><div class="header-inner">
     <a class="brand" href="{link('', current)}" aria-label="守正异闻录首页"><span class="brand-mark" aria-hidden="true">正</span><span class="brand-name">守正异闻录<small>SHOUZHENG STORIES</small></span></a>
     <nav class="site-nav" aria-label="主导航">{''.join(nav)}</nav>
     <button class="theme-toggle" type="button" aria-label="切换夜间模式" title="切换夜间模式"><span aria-hidden="true">◐</span><span class="theme-label">夜读</span></button>
   </div></header>
   <main id="main">{content}</main>
-  <footer class="site-footer"><div class="footer-inner"><div><span class="footer-brand">守正异闻录</span><p>让故事里的人，拥有自己的声音。</p></div><nav aria-label="页脚导航"><a href="{link('meiji', current)}">连载目录</a><a href="{asset('feed.xml', current)}">RSS 订阅</a><a href="{link('about', current)}">关于本站</a></nav><small>© 2026 守正异闻录</small></div></footer>
+  <footer class="site-footer"><div class="footer-inner"><div><span class="footer-brand">守正异闻录</span><p>让故事里的人，拥有自己的声音。</p></div><nav aria-label="页脚导航"><a href="{link(book['slug'], current)}">连载目录</a><a href="{asset('feed.xml', current)}">RSS 订阅</a><a href="{link('about', current)}">关于本站</a></nav><small>© 2026 守正异闻录</small></div></footer>
 </body>
 </html>'''
 
 
 def home() -> str:
     current = "index.html"
-    return page(current, "一个普通人的历史异闻", CONFIG["description"], f'''
+    return page(current, "原创小说连载", CONFIG["description"], f'''
     <section class="hero container" aria-labelledby="hero-title">
       <div class="hero-copy"><p class="eyebrow">原创小说 / 首部连载</p>
         <h1 class="hero-title" id="hero-title">故事从一盆<br>炭火开始。</h1>
@@ -162,6 +188,15 @@ def home() -> str:
         <a id="continue-reading" class="text-link" hidden>继续上次阅读 <span aria-hidden="true">→</span></a>
       </div>
       <figure class="hero-art"><img class="cover-image" src="{asset(BOOK['cover'], current)}" width="1086" height="1448" alt="《明治未明》封面：少年天皇坐在炭火与纸笔旁，望向京都御所的幽深回廊" fetchpriority="high"><figcaption class="cover-caption"><span>明治未明</span><span>MEIJI BEFORE DAWN</span></figcaption></figure>
+    </section>
+    <section class="container section-rule wan-feature" aria-labelledby="wan-heading">
+      <a class="wan-cover" href="{link(WAN['slug'], current)}"><img class="cover-image" src="{asset(WAN['cover'], current)}" width="600" height="800" alt="《一万年零一分钟》连载目录"></a>
+      <div><p class="eyebrow">仙侠连载　/　白鹤峰</p>
+        <h2 id="wan-heading" class="book-title"><a href="{link(WAN['slug'], current)}">{esc(WAN['title'])}</a></h2>
+        <p class="book-description">{esc(WAN['description'])}</p>
+        <div class="hero-actions"><a class="button-primary" href="{link(WAN_CHAPTERS[-1]['route'], current)}">{esc(WAN_CHAPTERS[-1]['title'])} <span aria-hidden="true">→</span></a><a class="button-text" href="{link(WAN['slug'], current)}">查看连载目录 <span aria-hidden="true">↗</span></a></div>
+        <a class="text-link" data-resume="wan" hidden>继续上次阅读</a>
+      </div>
     </section>
     <section class="container section-rule" id="stories" aria-labelledby="start-heading">
       <div class="section-heading"><p class="eyebrow">从这里读起 / THE SERIAL</p><h2 id="start-heading">明治未明</h2><p>1867 年，京都。一个新的身份，一道尚未走出宫门的命令。</p></div>
@@ -181,24 +216,48 @@ def book_page() -> str:
     <section class="section-rule" id="chapters" aria-labelledby="contents-heading"><div class="section-heading"><p class="eyebrow">CONTENTS</p><h2 id="contents-heading">连载目录</h2><p>每次一节，约三千字。按顺序读，也可回到熟悉的一页。</p></div><div class="chapter-list">{chapter_rows(current)}</div><p class="reader-endnote">下一节正在酝酿。新章节发布后，将接续更新在这里。</p></section></div>''', "book")
 
 
-def chapter_page(chapter: dict, position: int) -> str:
+def wan_page() -> str:
+    current = WAN["slug"] + "/index.html"
+    return page(current, WAN["title"], WAN["description"], f'''
+    <div class="container">
+      <p class="breadcrumb"><a href="{link('', current)}">首页</a><span aria-hidden="true">/</span>当前连载</p>
+      <section class="book-header wan-book" aria-labelledby="book-heading">
+        <div class="book-cover"><img class="cover-image" src="{asset(WAN['cover'], current)}" width="600" height="800" alt="白鹤峰暮色中的两只鹤"></div>
+        <div class="book-copy">
+          <p class="eyebrow">守正异闻录 / 独立连载</p>
+          <h1 class="book-title" id="book-heading">{esc(WAN["title"])}</h1>
+          <div class="book-meta"><span>仙侠</span><span>白鹤峰</span><span class="book-status">{esc(WAN["status"])}</span></div>
+          <div class="book-description"><p>{esc(WAN["description"])}</p><p>“你想看峰底下的鹤？师父后来去过好多回，我替你找一段看得清楚的。”</p><p>“我想看看今天的。”</p></div>
+          <div class="hero-actions"><a class="button-primary" href="{link(WAN_CHAPTERS[0]['route'], current)}">从第一节读起 <span aria-hidden="true">→</span></a><a class="button-text" href="#chapters">查看目录 ↓</a></div>
+          <a class="text-link" data-resume="wan" hidden>继续上次阅读</a>
+        </div>
+      </section>
+      <section class="section-rule" id="chapters" aria-labelledby="contents-heading">
+        <div class="section-heading"><h2 id="contents-heading">连载目录</h2><p>更新至{esc(WAN_CHAPTERS[-1]['title'])}</p></div>
+        <div class="chapter-list">{chapter_rows(current, WAN_CHAPTERS)}</div>
+      </section>
+    </div>''', "book", WAN)
+
+
+def chapter_page(chapter: dict, position: int, book=BOOK, chapters=CHAPTERS) -> str:
     current = chapter["route"] + "/index.html"
-    previous = f'<a class="nav-previous" href="{link(CHAPTERS[position-1]["route"], current)}">← {esc(CHAPTERS[position-1]["title"])}</a>' if position else '<span class="nav-previous" aria-disabled="true">故事由此开始</span>'
-    following = f'<a class="nav-next" href="{link(CHAPTERS[position+1]["route"], current)}">{esc(CHAPTERS[position+1]["title"])} →</a>' if position + 1 < len(CHAPTERS) else '<span class="nav-next" aria-disabled="true">下一节 · 尚未更新</span>'
-    return page(current, f'{BOOK["title"]}｜{chapter["title"]}', chapter["description"], f'''
-    <div class="reader-shell"><p class="breadcrumb"><a href="{link('', current)}">首页</a><span aria-hidden="true">/</span><a href="{link('meiji', current)}">明治未明</a><span aria-hidden="true">/</span>{esc(chapter['title'])}</p>
-    <header class="reader-heading"><p class="reader-kicker">明治未明 / {esc(chapter['label'])}</p><h1>{esc(chapter['title'])}</h1><p class="reader-meta">约 {chapter['count']:,} 字 <span aria-hidden="true">·</span> 阅读约 {chapter['minutes']} 分钟</p></header>
+    previous = f'<a class="nav-previous" href="{link(chapters[position-1]["route"], current)}">← {esc(chapters[position-1]["title"])}</a>' if position else '<span class="nav-previous" aria-disabled="true">故事由此开始</span>'
+    following = f'<a class="nav-next" href="{link(chapters[position+1]["route"], current)}">{esc(chapters[position+1]["title"])} →</a>' if position + 1 < len(chapters) else '<span class="nav-next" aria-disabled="true">下一节 · 尚未更新</span>'
+    endnote = '引言完 · 下一页进入故事。' if chapter["id"] == "prologue" else f'本节完 · 《{book["title"]}》持续连载。'
+    return page(current, f'{book["title"]}｜{chapter["title"]}', chapter["description"], f'''
+    <div class="reader-shell"><p class="breadcrumb"><a href="{link('', current)}">首页</a><span aria-hidden="true">/</span><a href="{link(book['slug'], current)}">{esc(book['title'])}</a><span aria-hidden="true">/</span>{esc(chapter['title'])}</p>
+    <header class="reader-heading"><p class="reader-kicker">{esc(book['title'])} / {esc(chapter['label'])}</p><h1>{esc(chapter['title'])}</h1><p class="reader-meta">约 {chapter['count']:,} 字 <span aria-hidden="true">·</span> 阅读约 {chapter['minutes']} 分钟</p></header>
     <div class="reader-toolbar" role="group" aria-label="阅读设置"><span>阅读设置</span><button type="button" data-font="smaller" aria-label="缩小正文字号">A−</button><button type="button" data-font="larger" aria-label="放大正文字号">A＋</button><button type="button" data-width aria-pressed="false">宽版</button><button type="button" data-paper aria-pressed="false">暖纸</button><span id="reader-feedback" class="sr-only" role="status" aria-live="polite"></span></div>
     <article class="prose" data-reader-title="{esc(chapter['title'])}">{markdown(chapter['body'])}</article>
-    <p class="reader-endnote">{('引言完 · 下一页进入故事。' if position == 0 else '本节完 · 《明治未明》持续连载。')}</p><nav class="chapter-navigation" aria-label="章节导航">{previous}<a class="nav-index" href="{link('meiji', current)}#chapters">返回目录</a>{following}</nav>
-    <p class="reading-position">阅读设置与进度仅保存在你当前使用的浏览器。</p></div><button type="button" class="back-top" aria-label="回到页面顶部" hidden>↑</button>''', "reader")
+    <p class="reader-endnote">{esc(endnote)}</p><nav class="chapter-navigation" aria-label="章节导航">{previous}<a class="nav-index" href="{link(book['slug'], current)}#chapters">返回目录</a>{following}</nav>
+    <p class="reading-position">阅读设置与进度仅保存在你当前使用的浏览器。</p></div><button type="button" class="back-top" aria-label="回到页面顶部" hidden>↑</button>''', "reader", book)
 
 
 def about_page() -> str:
     current = "about/index.html"
-    return page(current, "关于守正异闻录", "关于守正、明治未明，以及这个安静的小说阅读站。", f'''
+    return page(current, "关于守正异闻录", "《明治未明》和《一万年零一分钟》的故事与创作。", f'''
     <div class="container"><p class="breadcrumb"><a href="{link('', current)}">首页</a><span aria-hidden="true">/</span>关于本站</p><header class="section-heading"><p class="eyebrow">ABOUT THE STORIES</p><h1>让每个人，<br>都有自己的来处。</h1></header>
-    <div class="about-layout"><article class="about-main prose"><h2>守正是谁</h2><p>守正三十二岁，在制造企业管着一个车间。出了问题，他习惯一口气问到底；轮到给上级的停工说明，却把同一句话改了三遍。一个雨天，他等车时在旧书摊偶然翻到一本小手册，掌心大小，红色封面已经磨白，后来带回住处，睡前断断续续地读。</p><p>有些页让他想起车间里的人：谁真正做过这件事，谁还没被问到，一句“已经办了”究竟算不算办完。他把这些问号带到了京都，也把自己的急脾气和犹豫一起带了过去。一个送炭的孩子，会让他把准备好的问题先放下来。</p><h2>当前连载：《明治未明》</h2><p>故事从1867年的京都御所开始。守正醒来，成了少年天皇睦仁。他对未来的认识只是历史的大轮廓，对眼前的宫廷、藩政与社会仍须重新了解。</p><p>一个送炭的孩子，把他带进了第一件需要处理的事。此后的故事，将从人物对话、具体事件和每次选择的后果中逐步展开。</p><p>本作为架空历史小说，包含原创人物、虚构对话与情节。</p><h2>关于阅读与更新</h2><p>小说按节连载，每节约三千字。新读者可以从引言读起，已读的章节始终保留在目录中。也可以通过 RSS 订阅更新。</p><p>字号、纸色与阅读位置保存在当前浏览器中。更换浏览器或清除本机数据后，这些偏好不会同步保留。</p><h2>关于创作</h2><p>小说与视觉素材的制作使用了人工智能工具。故事设定、人物选择及修订随连载持续发展。</p></article><aside class="about-aside"><p class="eyebrow">正在连载</p><h2>明治未明</h2><p>一道召见的口谕，<br>在回廊里变了样。</p><a class="button-primary" href="{link('meiji', current)}">进入故事 →</a></aside></div></div>''', "about")
+    <div class="about-layout"><article class="about-main prose"><h2>守正是谁</h2><p>守正三十二岁，在制造企业管着一个车间。出了问题，他习惯一口气问到底；轮到给上级的停工说明，却把同一句话改了三遍。一个雨天，他等车时在旧书摊偶然翻到一本小手册，掌心大小，红色封面已经磨白，后来带回住处，睡前断断续续地读。</p><p>有些页让他想起车间里的人：谁真正做过这件事，谁还没被问到，一句“已经办了”究竟算不算办完。他把这些问号带到了京都，也把自己的急脾气和犹豫一起带了过去。一个送炭的孩子，会让他把准备好的问题先放下来。</p><h2>当前连载：《明治未明》</h2><p>故事从1867年的京都御所开始。守正醒来，成了少年天皇睦仁。他对未来的认识只是历史的大轮廓，对眼前的宫廷、藩政与社会仍须重新了解。</p><p>一个送炭的孩子，把他带进了第一件需要处理的事。此后的故事，将从人物对话、具体事件和每次选择的后果中逐步展开。</p><p>本作为架空历史小说，包含原创人物、虚构对话与情节。</p><h2>当前连载：《一万年零一分钟》</h2><p>陆远今年十七岁，却记得自己十九岁那年头一回御剑的情形。跟在他身边的那枚玉简，写行记时犯了难。</p><p><a class="text-link" href="{link(WAN['slug'], current)}">读《一万年零一分钟》 →</a></p><h2>关于阅读与更新</h2><p>两部小说分别按节连载，可从各自的目录进入阅读，也可以订阅本站的连载更新。</p><p>字号、纸色与阅读位置保存在当前浏览器中。更换浏览器或清除本机数据后，这些偏好不会同步保留。</p><h2>关于创作</h2><p>小说与视觉素材的制作使用了人工智能工具。故事设定、人物选择及修订随连载持续发展。</p></article><aside class="about-aside"><p class="eyebrow">正在连载</p><h2>明治未明</h2><p>一道召见的口谕，<br>在回廊里变了样。</p><a class="button-primary" href="{link('meiji', current)}">进入故事 →</a></aside></div></div>''', "about")
 
 
 def build() -> None:
@@ -210,6 +269,9 @@ def build() -> None:
     pages = {"index.html": home(), "meiji/index.html": book_page(), "about/index.html": about_page()}
     for index, chapter in enumerate(CHAPTERS):
         pages[chapter["route"] + "/index.html"] = chapter_page(chapter, index)
+    pages[WAN["slug"] + "/index.html"] = wan_page()
+    for index, chapter in enumerate(WAN_CHAPTERS):
+        pages[chapter["route"] + "/index.html"] = chapter_page(chapter, index, WAN, WAN_CHAPTERS)
     for path, content in pages.items():
         destination = OUT / path
         destination.parent.mkdir(parents=True, exist_ok=True)
@@ -227,13 +289,13 @@ def build() -> None:
     channel = ET.SubElement(rss, "channel")
     for key, value in (("title", CONFIG["name"]), ("link", SITE_URL), ("description", CONFIG["description"]), ("language", "zh-CN")):
         ET.SubElement(channel, key).text = value
-    for chapter in reversed(CHAPTERS):
+    for book, chapter in reversed(list(publication_order())):
         item = ET.SubElement(channel, "item")
         url = SITE_URL + "/" + chapter["route"] + "/"
-        for key, value in (("title", BOOK["title"] + "｜" + chapter["title"]), ("link", url), ("guid", url), ("description", chapter["description"])):
+        for key, value in (("title", book["title"] + "｜" + chapter["title"]), ("link", url), ("guid", url), ("description", chapter["description"])):
             ET.SubElement(item, key).text = value
     ET.ElementTree(rss).write(OUT / "feed.xml", encoding="utf-8", xml_declaration=True)
-    print(json.dumps({"pages": len(pages), "chapters": len(CHAPTERS), "output": str(OUT)}, ensure_ascii=False))
+    print(json.dumps({"pages": len(pages), "chapters": len(CHAPTERS) + len(WAN_CHAPTERS), "output": str(OUT)}, ensure_ascii=False))
 
 
 if __name__ == "__main__":

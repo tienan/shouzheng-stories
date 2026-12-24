@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800" role="img" aria-labelledby="label">
+<title id="label">一万年零一分钟 · 白鹤峰</title>
+<defs>
+  <linearGradient id="sky" x2="0" y2="1">
+    <stop stop-color="#b9d0c8"/><stop offset=".38" stop-color="#ece5cd"/><stop offset=".66" stop-color="#f7dfb9"/><stop offset="1" stop-color="#a3b6a5"/>
+  </linearGradient>
+  <linearGradient id="haze" x2="0" y2="1">
+    <stop stop-color="#648985"/><stop offset="1" stop-color="#f6ead4"/>
+  </linearGradient>
+  <linearGradient id="ink" x2=".15" y2="1">
+    <stop stop-color="#244b4d"/><stop offset="1" stop-color="#608077"/>
+  </linearGradient>
+  <filter id="grain" x="0" width="100%" y="0" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".54" numOctaves="3" stitchTiles="stitch"/></filter>
+  <filter id="stone" x="-12%" y="-8%" width="124%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".065 .035" numOctaves="4" result="r"/><feDisplacementMap in="SourceGraphic" in2="r" scale="17"/></filter>
+  <g id="crane" fill="#163d40">
+    <path d="M0 0Q11-3 18-2L33 2 54 3 33 4C24 4 19 11 11 4L-10 2Q-13 3-16 1L-24 0Z"/>
+    <path d="M18 3Q29-18 38-18L56-35 51-26 57-30 51-22 54-23 33-9 24 3ZM13 1Q6-7-11-9L-31-24-25-16-31-18-23-13-26-12-11-3 14 4Z"/>
+  </g>
+  <g id="pine" fill="#173b3b"><path d="M-2 1Q-9-23-4-48L-17-44-24-46-17-51-2-53 0-62 -13-61-19-64-11-69-4-69 1-74 5-70 16-67 22-62 18-60 3-62 0-47 9-55 18-54 28-51 32-46 13-48 0-43Q-5-26 1 0Z"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0H600V800H0Z"/>
+<circle cx="186" cy="268" r="67" fill="#cf6546"/>
+<g fill="#f5f0df" opacity=".7">
+  <path d="M-10 265q54-4 72-4l60-2 10 4 84 2-91 4-135 4Z"/>
+  <path d="M163 290l70-4 39-1 40-6 83 1-107 5-22 4Z"/>
+</g>
+<g filter="url(#stone)">
+  <path fill="url(#haze)" opacity=".51" d="M-20 349l95-49 20 8 49 60 24-10 28 9 26-21 52 64 62 23 37 30 30-6 21-20 44 2 70-36 78 26v201H-20Z"/>
+  <path fill="url(#haze)" d="M-20 302l19-8 46 43 14 67 32-19 23 13 15-5 66 63 28 12 28-11 44 30 58-25 51 43 55-23 71-1 54-45 34-12v193H-20Z"/>
+  <path fill="#70918c" d="M-20 388l57 16 37 68 58 4 30 43 32-13 48 42 111 32 34-16 30 3 42-36 54-4 98-63v233H-20Z"/>
+  <path fill="#b2bfb0" d="M-20 520q116 3 214 33l87 26 36-21 92-30 24 21 39-4 81 60 80 37v105H-20Z"/>
+  <path fill="url(#ink)" d="M623 380l-59 35-21 61-36 33-17 12-27 70-42 20-19 21-40-8-90 65-88 24-86 62 514 34Z"/>
+  <path fill="url(#ink)" d="M-14 454l65 55 22 60 49-17 33 11 57 85 34 1 64 49 45 7 80 67 33 53H-17Z"/>
+  <path fill="#163d40" d="M-22 595l72 36 24 52 29 14 34 37 104 40 60 47H-23Z"/>
+  <path fill="#173b3b" d="M630 542l-86 27-25 42-5 61-136 60-98 84h370Z"/>
+</g>
+<path fill="#eee3cb" opacity=".8" d="M142 580l178 15 89-4-50 9-117 6 56 6-79-3z"/>
+<use href="#pine" transform="translate(37 634) scale(.86)"/><use href="#pine" transform="translate(70 670) scale(.44)"/>
+<use href="#pine" transform="translate(543 590) rotate(13) scale(.82)"/><use href="#pine" transform="translate(573 582) rotate(-6) scale(1.3)"/>
+<use href="#crane" transform="translate(280 355) rotate(-11) scale(.94)"/><use href="#crane" transform="translate(370 330) rotate(-14) scale(.55)"/>
+<text font-family="Songti SC, STSong, Noto Serif CJK SC, SimSun, serif" fill="#173635" font-size="52" text-anchor="middle" x="487" y="105"><tspan x="487">一</tspan><tspan x="487" dy="60">万</tspan><tspan x="487" dy="60">年</tspan><tspan x="487" dy="60">零</tspan><tspan x="487" dy="60">一</tspan><tspan x="487" dy="60">分</tspan><tspan x="487" dy="60">钟</tspan></text>
+<rect x="435" y="392" width="28" height="29" rx="2" fill="#ac4936"/>
+<text x="449" y="414" fill="#fff5de" font-family="serif" font-size="21" text-anchor="middle">又</text>
+<rect width="600" height="800" filter="url(#grain)" opacity=".14" style="mix-blend-mode:multiply"/>
+</svg>

@@ -490,3 +490,35 @@ button svg { width: 18px; height: 18px; }
   .prose p { orphans: 2; widows: 2; }
   a { text-decoration: none !important; }
 }
+
+/* A second serial with its own cover, contents and reading position. */
+.wan-feature {
+  display: grid;
+  grid-template-columns: 215px minmax(0, 1fr);
+  gap: clamp(32px, 7vw, 84px);
+  align-items: center;
+}
+.wan-feature .book-title { font-size: clamp(27px, 4vw, 44px); line-height: 1.45; }
+.wan-feature .book-description { max-width: 32em; }
+.wan-feature .eyebrow { margin-bottom: 12px; }
+.wan-feature .hero-actions { margin-top: 22px; }
+.wan-cover { display: block; }
+.wan-book .book-title { font-size: clamp(28px, 5vw, 52px); letter-spacing: .035em; }
+.wan-book .book-description p { margin-block: 1em 0; }
+[data-resume]:not([hidden]) { display: inline-block; margin-top: 18px; }
+@media (max-width: 760px) {
+  .wan-feature { grid-template-columns: 29% minmax(0, 1fr); gap: 26px; }
+  .site-nav { gap: 16px; }
+}
+@media (max-width: 560px) {
+  .site-nav { justify-content: space-between; gap: 6px; }
+  .wan-feature { display: block; }
+  .wan-book { padding-top: 8px; gap: 16px; }
+  .wan-book .book-cover { max-width: 154px; }
+  .wan-book .book-copy > .eyebrow { display: none; }
+  .wan-book .book-title { margin: 0 0 12px; font-size: clamp(27px, 7.8vw, 36px); }
+  .wan-feature .book-title { font-size: clamp(21px, 5.85vw, 30px); letter-spacing: 0; }
+  .wan-feature .book-description { font-size: 15px; }
+  .wan-feature .hero-actions { clear: both; padding-top: 6px; }
+  .wan-cover { width: 28%; float: right; margin: 2px 0 16px 16px; }
+}

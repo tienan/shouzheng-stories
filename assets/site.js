@@ -2,7 +2,9 @@
   'use strict';
   const root = document.documentElement;
   const PREFS = 'sz.preferences';
-  const POSITION = 'sz.reading';
+  const siteRoot = new URL(document.body.dataset.siteRoot || './', location.href);
+  const readingWan = location.pathname.startsWith(siteRoot.pathname + 'wan/');
+  const POSITION = readingWan ? 'sz.reading.wan' : 'sz.reading';
   let preferences = {};
   const read = key => {
     try { return JSON.parse(localStorage.getItem(key) || 'null'); }
@@ -64,16 +66,17 @@
     announce(width === 860 ? '已切换宽版阅读' : '已切换窄版阅读');
   }));
   const savedPosition = read(POSITION);
-  const continueLink = document.querySelector('#continue-reading');
-  const siteRoot = new URL(document.body.dataset.siteRoot || './', location.href);
-  if (continueLink && savedPosition && typeof savedPosition.path === 'string') {
-    const destination = new URL(savedPosition.path, location.origin);
-    if (destination.origin === location.origin && destination.pathname.startsWith(siteRoot.pathname + 'meiji/')) {
-      continueLink.href = destination.pathname + '#resume';
-      continueLink.textContent = '继续阅读：' + (savedPosition.title || '明治未明') + ' →';
-      continueLink.hidden = false;
-    }
+  function restoreLink(anchor, slug, key, fallback) {
+    const saved = read(key);
+    if (!anchor || typeof saved?.path !== 'string') return;
+    const prefix = siteRoot.pathname + slug + '/';
+    if (!saved.path.startsWith(prefix) || !/^[a-zA-Z0-9_-]+\/$/.test(saved.path.slice(prefix.length))) return;
+    anchor.href = saved.path + '#resume';
+    anchor.textContent = '继续阅读 ' + (saved.title || fallback) + ' →';
+    anchor.hidden = false;
   }
+  restoreLink(document.querySelector('#continue-reading'), 'meiji', 'sz.reading', '明治未明');
+  restoreLink(document.querySelector('[data-resume="wan"]'), 'wan', 'sz.reading.wan', '一万年零一分钟');
   const article = document.querySelector('article[data-reader-title]');
   const progress = document.querySelector('.reading-progress');
   const backTop = document.querySelector('.back-top');
