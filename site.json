@@ -2,7 +2,7 @@
   "name": "守正异闻录",
   "description": "以守正为主角的原创历史穿越小说。一个普通人，走进陌生时代，在具体的人与事中检验自己的信念。",
   "url": "https://tienan.github.io/shouzheng-stories",
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "book": {
     "title": "明治未明",
     "slug": "meiji",
@@ -575,6 +575,27 @@
         "title": "第八十节　交到谁手里",
         "file": "content/meiji/80-into-whose-hands.md",
         "description": "兵库的问话回来时，京都已有人在商量让将军交还政权。"
+      },
+      {
+        "id": "81",
+        "label": "81",
+        "title": "第八十一节　新门里面",
+        "file": "content/meiji/81-behind-the-new-door.md",
+        "description": "田原换了新门，真正走进屋里的，却是带着针线与旧席的一对夫妇。"
+      },
+      {
+        "id": "82",
+        "label": "82",
+        "title": "第八十二节　拆开的针脚",
+        "file": "content/meiji/82-unpicked-stitches.md",
+        "description": "头一单六张垫席，缝到一半，才发现有两张接错了。"
+      },
+      {
+        "id": "83",
+        "label": "83",
+        "title": "第八十三节　坐到一张席上",
+        "file": "content/meiji/83-on-the-same-mat.md",
+        "description": "赞成与反对的人一同进宫，守正开始问谁手里真有人。"
       }
     ]
   }
