@@ -2,7 +2,7 @@
   "name": "守正异闻录",
   "description": "守正异闻录，连载原创小说《明治未明》与《一万年零一分钟》。",
   "url": "https://tienan.github.io/shouzheng-stories",
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "book": {
     "title": "明治未明",
     "slug": "meiji",
@@ -596,6 +596,27 @@
         "title": "第八十三节　坐到一张席上",
         "file": "content/meiji/83-on-the-same-mat.md",
         "description": "赞成与反对的人一同进宫，守正开始问谁手里真有人。"
+      },
+      {
+        "id": "84",
+        "label": "84",
+        "title": "第八十四节　刀鞘上的旧线",
+        "file": "content/meiji/84-old-thread-on-the-scabbard.md",
+        "description": "一份回件真正送到时，问兵的人才碰见一个不能随意调走的武士。"
+      },
+      {
+        "id": "85",
+        "label": "85",
+        "title": "第八十五节　水桶过了手",
+        "file": "content/meiji/85-passing-the-water-buckets.md",
+        "description": "后街起火，刀放到了墙边，桶在不同人的手中接了下去。"
+      },
+      {
+        "id": "86",
+        "label": "86",
+        "title": "第八十六节　算在谁名下",
+        "file": "content/meiji/86-whose-deed-is-it.md",
+        "description": "救人的功劳回到宫里，守正先得分清，那究竟是谁做的事。"
       }
     ]
   }
