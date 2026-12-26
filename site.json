@@ -2,7 +2,7 @@
   "name": "守正异闻录",
   "description": "守正异闻录，连载原创小说《明治未明》与《一万年零一分钟》。",
   "url": "https://tienan.github.io/shouzheng-stories",
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "book": {
     "title": "明治未明",
     "slug": "meiji",
@@ -617,6 +617,27 @@
         "title": "第八十六节　算在谁名下",
         "file": "content/meiji/86-whose-deed-is-it.md",
         "description": "救人的功劳回到宫里，守正先得分清，那究竟是谁做的事。"
+      },
+      {
+        "id": "87",
+        "label": "87",
+        "title": "第八十七节　坐到低处",
+        "file": "content/meiji/87-taking-the-lower-seat.md",
+        "description": "安井来讲救火的事，先要等另一个人也坐到屋里。"
+      },
+      {
+        "id": "88",
+        "label": "88",
+        "title": "第八十八节　谁来发这一声",
+        "file": "content/meiji/88-who-gives-the-word.md",
+        "description": "几个人同抬一块旧板，到了窄门前，才知道那一声该由谁发。"
+      },
+      {
+        "id": "89",
+        "label": "89",
+        "title": "第八十九节　少了一个名字",
+        "file": "content/meiji/89-one-name-less.md",
+        "description": "做成了一次协作，再往前送时，却有一个人不肯留下姓名。"
       }
     ]
   }
